@@ -1,0 +1,95 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{PrompterBench v2.0.0: Reproducible Black-Box Optical Evaluation and Motion Psychophysics for Voice-Tracked Teleprompters}
+\author{PrompterBench Working Group\\\texttt{https://teleprompterbenchmark.org/}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Voice-tracked teleprompters synchronize displayed script text to live speech, yet comparative claims have historically relied on vendor-internal logs or subjective demos. We present \textbf{PrompterBench v2.0.0}, a source-available non-commercial (\texttt{PolyForm-Noncommercial-1.0.0} / \texttt{CC BY-NC-ND 4.0}) black-box optical benchmark operating strictly on external 48\,kHz virtual audio loopback, up to 18\,fps screen capture, OS OCR, and a calibrated eye-line tracker evaluated across $\pm 4$w to $\pm 12$w tolerance bands. Across synthetic unseen scripts, uncut multi-accent human talks, blind holdouts, and acoustic stage-noise suites, PrompterBench provides deterministic 95\% block-bootstrap confidence intervals, $10{,}000$-draw Dirichlet weight-invariance audits, motion psychophysics, and Ed25519-signed SHA-256 Merkle receipts.
+\end{abstract}
+
+\section{Introduction and Provenance Disclosure}
+Initial PrompterBench harness engineering and hosting infrastructure were contributed by founding engineers at SAYA SIA under the PrompterBench Working Group charter. To guard against evaluator bias, all candidate implementations are tested identically via external virtual audio cables and rendered screen pixels with zero access to internal application logs, and results are audited across stricter $\pm 4$w bands and $10{,}000$ random weight vectors at \url{https://teleprompterbenchmark.org/}.
+
+\section{Eye-Line Invariance and Scoring Rubric}
+Let $L(t)$ denote the optical reading locus recovered by our causal Viterbi eye-line tracker ($\mathrm{MAE} = 0.09$ words, $0$ false jumps on synthetic ground truth) and $W(t)$ the ground-truth spoken word index aligned via audio cross-correlation. Steady sync evaluates $|L(t) - W(t)| \le 12$ words around each app's $t=0$ locus (with $\pm 4$w, $\pm 6$w, $\pm 8$w, and MAE reported alongside). Each scenario aggregates five physical pillars normalized over active weights:
+\begin{equation}
+S_{1000} = 1000 \cdot \frac{S_{\text{sync}} + S_{\text{pause}} + S_{\text{adlib}} + S_{\text{jump}} + S_{\text{stab}}}{W_{\text{active}}}
+\end{equation}
+with maximum weights $(250, 150, 250, 250, 100)$.
+
+\section{Empirical Results (PrompterBench-Public-v1)}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rlrrrrr}
+\toprule
+\# & Implementation & Score & Sync & Drift & AdLib & RAM (MB) \\
+\midrule
+1 & SAYA Windows Direct & 970.0 & 100\% & 0 & 100\% & 438.5 \\
+2 & TalkPrompter & 748.0 & 86.7\% & 0 & 33.3\% & 274.8 \\
+3 & CuePrompter & 581.1 & 58.7\% & 7.4 & 66.7\% & 1551.2 \\
+4 & Fixed-WPM Control (148 WPM) & 550.0 & 76.3\% & 11.7 & 66.7\% & 426.9 \\
+5 & PromptMe-AI (Moonshine ONNX) & 506.3 & 54.3\% & 27 & 66.7\% & 921.3 \\
+6 & Flow Teleprompter & 480.6 & 51.8\% & 0.5 & 66.7\% & 171.6 \\
+7 & Fixed-WPM Control (Linux Repro) & 457.5 & 17.4\% & 8.9 & 66.7\% & 1407.7 \\
+8 & Echo-Prompter (Web Speech API) & 421.5 & 47.5\% & 13 & 33.3\% & 525.7 \\
+\bottomrule
+\end{tabular}
+\caption{PrompterBench-Public-v1 signed receipt (\texttt{c6c49042f91b688c}).}
+\end{table}
+
+\section{Multi-Band Tolerance Ablation and Weight Sensitivity}
+To verify that neither the nominal $\pm 12$-word eye-line band nor the five-pillar rubric weights bias rankings, we re-score all archived Public-v1 trajectories across tighter half-line bands ($\pm 4$, $\pm 6$, $\pm 8$, $\pm 12$ words) and $10{,}000$ deterministic $\mathrm{Dirichlet}(1,1,1,1,1)$ weight draws.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Implementation & $\pm 4$w & $\pm 6$w & $\pm 8$w & $\pm 12$w & MAE (w) \\
+\midrule
+SAYA Windows Direct & 99.5\% & 99.6\% & 99.8\% & 100\% & 0.53 \\
+TalkPrompter & 36.6\% & 56\% & 70.2\% & 84.4\% & 8.74 \\
+Fixed-WPM Control (148 WPM) & 31\% & 47.4\% & 59.5\% & 71\% & 14.35 \\
+CuePrompter & 25.5\% & 32.5\% & 39.2\% & 55.6\% & 21.25 \\
+PromptMe-AI (Moonshine ONNX) & 19.3\% & 27.4\% & 34.3\% & 47.8\% & 18.78 \\
+Flow Teleprompter & 25.4\% & 32.6\% & 38.1\% & 46.8\% & 24.33 \\
+Echo-Prompter (Web Speech API) & 12\% & 14.6\% & 21.3\% & 29.9\% & 20.92 \\
+Fixed-WPM Control (Linux Repro) & 12.4\% & 13.9\% & 15.6\% & 20.8\% & 25.96 \\
+\bottomrule
+\end{tabular}
+\caption{Multi-band steady eye-line sync sensitivity and MAE across archived Public-v1 trajectories.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Implementation & Pub. & Equal & Rank \#1 & Rank \#2 \\
+\midrule
+SAYA Windows Direct & 970 & 976 & 100.00\% & 0.00\% \\
+TalkPrompter & 748 & 792.3 & 0.00\% & 79.11\% \\
+CuePrompter & 581.1 & 644.6 & 0.00\% & 18.53\% \\
+Fixed-WPM Control (148 WPM) & 550 & 620.6 & 0.00\% & 0.21\% \\
+PromptMe-AI (Moonshine ONNX) & 506.3 & 522.9 & 0.00\% & 2.13\% \\
+Flow Teleprompter & 480.6 & 571.1 & 0.00\% & 0.02\% \\
+Fixed-WPM Control (Linux Repro) & 457.5 & 552.6 & 0.00\% & 0.00\% \\
+Echo-Prompter (Web Speech API) & 421.5 & 516 & 0.00\% & 0.00\% \\
+\bottomrule
+\end{tabular}
+\caption{Rubric weight invariance across published weights, equal $200\times 5$ weights, and $10{,}000$ Dirichlet draws.}
+\end{table}
+
+\section{Verification Epistemology and Reproducibility}
+Receipts embed per-run SHA-256 digests rolled into a binary Merkle root (\texttt{375ce5e55ec077c0}) signed by a permanent Ed25519 authority key. Cryptographic signatures verify data integrity and non-repudiation after publication; experimental validity is further supported by synchronized split-screen video captures, multi-band sensitivity invariance, client-side browser self-testing, and an open university lab replication protocol (\url{https://teleprompterbenchmark.org/governance/}).
+
+\end{document}

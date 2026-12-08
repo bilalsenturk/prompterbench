@@ -1,0 +1,96 @@
+name: "PrompterBench Black-Box Teleprompter CI"
+description: "Run PrompterBench v2.0 optical tracker verification, Stage-v3 acoustics, and optional headless teleprompter regression gating with SVG badge output."
+author: "PrompterBench Working Group (teleprompterbenchmark.org)"
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  prompterbench-dir:
+    description: "Path to PrompterBench directory (or extracted Open-Source kit)"
+    required: false
+    default: "."
+  mode:
+    description: "Execution mode: 'verify-suite' (preflight + optical ceiling tests) or 'verify-receipt' (verify signed receipt against authority key)"
+    required: false
+    default: "verify-suite"
+  receipt-path:
+    description: "Optional path to a benchmark-receipt.json to verify and gate"
+    required: false
+    default: ""
+  pubkey-url:
+    description: "Authority Ed25519 public key URL"
+    required: false
+    default: "https://teleprompterbenchmark.org/api/v1/authority-pubkey.pem"
+  app-id:
+    description: "Optional app_id inside receipt-path to enforce min-composite-score"
+    required: false
+    default: ""
+  min-composite-score:
+    description: "Minimum required PrompterBench 0-1000 composite score for CI pass"
+    required: false
+    default: "700"
+
+outputs:
+  composite-score:
+    description: "Measured PrompterBench 0-1000 composite score (when receipt-path + app-id supplied)"
+    value: ${{ steps.run.outputs.composite_score }}
+  receipt-sha256:
+    description: "Verified SHA-256 of the receipt"
+    value: ${{ steps.run.outputs.receipt_sha256 }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run PrompterBench CI Verification
+      id: run
+      shell: bash
+      env:
+        PB_DIR: ${{ inputs.prompterbench-dir }}
+        PB_MODE: ${{ inputs.mode }}
+        PB_RECEIPT: ${{ inputs.receipt-path }}
+        PB_PUBKEY_URL: ${{ inputs.pubkey-url }}
+        PB_APP_ID: ${{ inputs.app-id }}
+        PB_MIN_SCORE: ${{ inputs.min-composite-score }}
+      run: |
+        set -euo pipefail
+        export PYTHONPATH="${PB_DIR}:${PYTHONPATH:-}"
+        python3 -m prompterbench info --json
+
+        if [ "$PB_MODE" = "verify-suite" ]; then
+          if [ -f "${PB_DIR}/tests/run_public_tests.py" ]; then
+            python3 "${PB_DIR}/tests/run_public_tests.py"
+          else
+            python3 "${PB_DIR}/tests/run_tests.py"
+          fi
+        fi
+
+        if [ -n "$PB_RECEIPT" ]; then
+          curl -fsSL "$PB_PUBKEY_URL" -o /tmp/pb-authority-pubkey.pem
+          python3 -m prompterbench verify-receipt "$PB_RECEIPT" --pub-key /tmp/pb-authority-pubkey.pem
+          python3 - <<'PY'
+        import json, os
+        rec = json.load(open(os.environ["PB_RECEIPT"], encoding="utf-8"))
+        sha = rec.get("receiptSha256", "")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(f"receipt_sha256={sha}\n")
+        app_id = os.environ.get("PB_APP_ID", "").strip()
+        if app_id:
+            min_s = float(os.environ.get("PB_MIN_SCORE", "700"))
+            pub = rec.get("suites", {}).get("PrompterBench-Public-v1", [])
+            row = next((r for r in pub if r.get("app_id") == app_id), None)
+            if not row:
+                raise SystemExit(f"app_id {app_id!r} not found in PrompterBench-Public-v1")
+            score = float(row.get("composite_1000") or 0.0)
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                fh.write(f"composite_score={score:.1f}\n")
+            if score < min_s:
+                raise SystemExit(f"PrompterBench regression: {app_id} scored {score:.1f} < min {min_s:.1f}")
+            print(f"[PASS] {app_id} scored {score:.1f}/1000 >= {min_s:.1f}")
+        PY
+        fi

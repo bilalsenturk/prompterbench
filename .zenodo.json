@@ -1,0 +1,32 @@
+{
+  "title": "PrompterBench v2.0.0: Reproducible Black-Box Optical Evaluation of Voice-Tracked Teleprompters",
+  "upload_type": "software",
+  "description": "Source-available (PolyForm Noncommercial 1.0.0 + Supplemental Anti-Competing-Product & Anti-AI-Training Restrictions; Specification & Datasets CC BY-NC-ND 4.0) mathematical verification core, scoring rubric, motion psychophysics analyzer, and Ed25519 cryptographic provenance engine for https://teleprompterbenchmark.org/.",
+  "creators": [
+    {
+      "name": "PrompterBench Working Group",
+      "affiliation": "teleprompterbenchmark.org"
+    }
+  ],
+  "license": "other-nc",
+  "version": "2.0.0",
+  "keywords": [
+    "teleprompter benchmark",
+    "voice-activated teleprompter",
+    "optical black-box evaluation",
+    "speech alignment",
+    "motion psychophysics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://teleprompterbenchmark.org/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/bilalsenturk/prompterbench",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

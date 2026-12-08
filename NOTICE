@@ -1,0 +1,20 @@
+PrompterBench v2.0 — Source-Available Verification Core
+Copyright (c) 2026 SAYA SIA (https://teleprompterbenchmark.org/). All rights reserved.
+
+REQUIRED LEGAL NOTICE & USAGE RESTRICTIONS:
+1. License: PolyForm Noncommercial License 1.0.0 + Binding Supplemental
+   Restrictions (see LICENSE). Specification, whitepaper, and benchmark datasets
+   are licensed under CC BY-NC-ND 4.0.
+2. Strictly Prohibited Without Written Commercial License from SAYA SIA:
+   - Any commercial use or deployment in a for-profit organization;
+   - Any use by competing commercial teleprompter, autocue, speech-tracking,
+     or presentation software vendors (including internal QA, CI gating,
+     parameter tuning, or product benchmarking);
+   - Any AI / machine-learning model training, fine-tuning, or distillation on
+     benchmark audio, scripts, or trajectories;
+   - Hosting a competing or white-labeled benchmark service or redistributing
+     modified benchmark datasets.
+3. No Patent Grant & No Trademark License: Zero patent rights are granted.
+   "SAYA", "SayAgain", and "PrompterBench" are reserved trademarks of SAYA SIA.
+   No proprietary SAYA product source code, models, or automation adapters are
+   included in this repository.

@@ -1,0 +1,144 @@
+PrompterBench Restricted Non-Commercial & Independent Verification License v1.0
+(Incorporating PolyForm Noncommercial License 1.0.0 + Supplemental Commercial,
+Competing-Product, AI-Training, and Specification Restrictions)
+
+Copyright (c) 2026 SAYA SIA (https://teleprompterbenchmark.org/). All rights reserved.
+
+===============================================================================
+PART I — POLYFORM NONCOMMERCIAL LICENSE 1.0.0 (CODE VERIFICATION CORE)
+https://polyformproject.org/licenses/noncommercial/1.0.0
+===============================================================================
+
+Acceptance
+
+In order to get any license under these terms, you must agree to them as both
+strict obligations and conditions to all your licenses.
+
+Copyright License
+
+The licensor grants you a copyright license for the software to do everything
+you might do with the software that would otherwise infringe the licensor's
+copyright in it for any permitted purpose. However, you may only distribute the
+software according to Distribution License and make changes or new works based
+on the software according to Changes and New Works License.
+
+Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of
+the software. Your license to distribute covers distributing the software with
+changes and new works permitted under Changes and New Works License, subject to
+the strict limitations in Part II below.
+
+Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you
+also gets a copy of these terms or the URL for them above, as well as copies of
+any plain-text lines beginning with "Required Notice:" that the licensor
+provided with the software.
+
+Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new
+works based on the software for any permitted purpose, strictly subject to Part
+II below.
+
+No Patent License
+
+NO PATENT LICENSE OF ANY KIND, EXPRESS OR IMPLIED, IS GRANTED UNDER THIS
+AGREEMENT. Any patent rights held by SAYA SIA or its affiliates are expressly
+reserved.
+
+Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose, SUBJECT TO THE STRICT
+EXCLUSIONS IN PART II BELOW.
+
+Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public
+knowledge, personal study, private entertainment, hobby projects, amateur
+pursuits, or religious observance, without any anticipated commercial gain, are
+permitted purposes, SUBJECT TO PART II BELOW.
+
+Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research
+organization, public safety or health organization, environmental protection
+organization, or government institution is a permitted purpose, SUBJECT TO PART
+II BELOW.
+
+Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do
+not limit them.
+
+No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to
+anyone else, or prevent the licensor from granting licenses to anyone else.
+These terms do not imply any other licenses.
+
+Fair Use / No Liability
+
+As far as the law allows, the software comes as is, without any warranty or
+condition, and the licensor will not be liable to you for any damages arising
+out of these terms or the use or nature of the software, under any kind of legal
+claim.
+
+===============================================================================
+PART II — BINDING SUPPLEMENTAL RESTRICTIONS (SECTIONS S1–S5)
+===============================================================================
+
+In the event of any conflict between Part I and Part II, the stricter
+restriction in Part II shall govern.
+
+S1. Permitted Independent Verification Scope
+This repository is published strictly as a source-available reference for
+independent cryptographic, mathematical, and scientific audit of benchmark
+receipts published at https://teleprompterbenchmark.org/ (including verifying
+Ed25519 signatures, SHA-256 Merkle roots, scoring formulas, and statistical
+confidence intervals).
+
+S2. Strict Prohibition on Commercial & Competing Software Products
+Without a separate, prior, signed commercial license agreement from SAYA SIA,
+NO commercial entity, for-profit organization, contractor, employee, or
+affiliate developing, maintaining, evaluating, or marketing any commercial
+teleprompter, autocue, voice-scrolling, speech-following, live-captioning, or
+presentation software product may use any part of this Software, its scoring
+rubrics, optical trackers, psychophysics evaluators, synthetic audio/scripts, or
+receipts for:
+  (a) internal or external product development, QA, or CI/CD regression gating;
+  (b) automated parameter tuning, calibration, or competitive optimization;
+  (c) integration, bundling, embedding, or SaaS hosting in any commercial offer;
+  (d) commercial advertising, sales collateral, or comparative marketing claims
+      outside verbatim attribution of published teleprompterbenchmark.org pages.
+
+S3. Strict Prohibition on AI / Machine-Learning Training & Distillation
+You may NOT use any audio tracks, synthetic reverberation/noise/applause tracks,
+scripts, word-alignment ground truth, trajectories, psychophysics outputs, or
+benchmark receipts contained in or generated by this repository to train,
+fine-tune, distill, evaluate, align, reinforce, or benchmark-optimize any
+machine-learning, speech-recognition (ASR), voice-activity-detection (VAD), or
+language model without prior written authorization from SAYA SIA.
+
+S4. Specification, Whitepaper & Datasets License (CC BY-NC-ND 4.0)
+All specification documents (`METHODOLOGY.md`, `paper/*.tex`), benchmark test
+corpora/prompts, and signed authority receipts (`receipts/*`) are licensed under
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+(CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/). You may
+NOT host a competing or white-labeled benchmark portal derived from this work
+nor redistribute modified benchmark datasets or altered receipts.
+
+S5. Trademark & Proprietary Product Reservation
+Nothing in this license grants any right, title, or license to use the
+trademarks, trade names, service marks, logos, or trade dress of "SAYA",
+"SayAgain", "SAYA SIA", or "PrompterBench", nor any access to or rights in any
+proprietary SAYA desktop, mobile, web, or neural model software, which remain
+100% closed-source proprietary property of SAYA SIA.
+
+Required Notice: PrompterBench Verification Core — Copyright (c) 2026 SAYA SIA.
+Licensed strictly for Non-Commercial Independent Verification (PolyForm
+Noncommercial 1.0.0 + Supplemental Anti-Competing-Product & Anti-AI-Training
+Restrictions; Specification/Datasets CC BY-NC-ND 4.0). Commercial, competing
+product, and ML/AI training uses are strictly prohibited without written
+permission from SAYA SIA.

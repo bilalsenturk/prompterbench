@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompterbench"
+version = "2.0.0"
+description = "Source-available (PolyForm-Noncommercial-1.0.0 + Restrictions) mathematical scoring & Ed25519 receipt verification core for teleprompterbenchmark.org."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "PrompterBench Working Group" },
+]
+keywords = [
+  "teleprompter",
+  "benchmark",
+  "optical-verification",
+  "psychophysics",
+  "ed25519",
+  "reproducible-research",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: Other/Proprietary License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Human Machine Interfaces",
+  "Topic :: System :: Benchmark",
+]
+dependencies = []
+
+[project.scripts]
+prompterbench = "prompterbench.__main__:main"
+
+[project.urls]
+Homepage = "https://teleprompterbenchmark.org/"
+Repository = "https://github.com/bilalsenturk/prompterbench"
+Issues = "https://github.com/bilalsenturk/prompterbench/issues"
+Documentation = "https://teleprompterbenchmark.org/methodology/"
+Whitepaper = "https://teleprompterbenchmark.org/paper/"
+
+[tool.setuptools.packages.find]
+include = ["prompterbench*"]

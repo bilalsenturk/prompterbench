@@ -1,0 +1,17 @@
+name: PrompterBench Verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          mode: verify-suite
+      - name: Verify Signed Authority Receipt
+        run: |
+          if [ -f receipts/latest-receipt.json ] && [ -f receipts/authority-pubkey.pem ]; then
+            python3 -m prompterbench verify-receipt receipts/latest-receipt.json --pub-key receipts/authority-pubkey.pem
+          fi

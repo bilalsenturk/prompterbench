@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you cite PrompterBench results or methodology, please cite this technical benchmark specification."
+title: "PrompterBench: Black-Box Optical Evaluation of Voice-Tracked Teleprompters"
+version: "2.0.0"
+date-released: "2026-12-08"
+license: "PolyForm-Noncommercial-1.0.0"
+url: "https://teleprompterbenchmark.org/"
+repository-code: "https://github.com/bilalsenturk/prompterbench"
+authors:
+  - name: "PrompterBench Working Group"
+keywords:
+  - teleprompter benchmark
+  - voice-activated teleprompter
+  - optical black-box evaluation
+  - speech alignment
